@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Baie</title>
+<script src="ro.js"></script>
+<script>document.documentElement.lang = tr.lang; document.title = tr('Bathroom');</script>
+<style>
+  :root{--ink:#2a2723;--mut:#746c61;--line:#d9d1c5;--paper:#faf7f2;--on:#2a2723}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#e8e4de;color:var(--ink);font:14px/1.35 -apple-system,"SF Pro Text",Inter,Helvetica,sans-serif}
+  body{display:grid;grid-template-columns:232px 1fr}
+  #stage{position:relative;overflow:hidden;min-width:0;min-height:0}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #stage{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} html,body{overscroll-behavior:none}
+  #panel{background:var(--paper);border-right:1px solid var(--line);padding:22px 14px 14px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+  h1{font:500 21px/1.15 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 8px}
+  h2{font-size:12px;font-weight:600;color:var(--mut);margin:0 8px 5px}
+  .set{display:flex;flex-direction:column;gap:1px}
+  button{font:inherit;color:inherit;background:none;border:0;border-radius:7px;padding:7px 8px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:34px}
+  button:hover{background:#efe9df} button.on{background:var(--on);color:#fff} button:focus-visible{outline:2px solid #b0764f;outline-offset:1px}
+  button i{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+  .sw{justify-content:space-between} .sw:disabled{opacity:.45;cursor:default} .sw b{ flex: none;width:32px;height:19px;border-radius:10px;background:#cfc7ba;position:relative;transition:background .15s}
+  .sw b::after{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .15s} .sw[aria-checked=true] b{background:var(--on)} .sw[aria-checked=true] b::after{transform:translateX(13px)}
+  .more{justify-content:space-between} .more::after{content:"";flex:none;width:7px;height:7px;margin-right:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s} .more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+  .key p{margin:0 8px;display:flex;align-items:center;gap:9px;min-height:26px} .key .small{display:block;margin-top:8px;font-size:12px;line-height:1.35;opacity:.7} .key i{flex:none;width:18px;height:6px;border-radius:3px}
+  .over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none} .over[hidden]{display:none}
+  #last{position:absolute;inset:0;width:100%;height:100%} #note{z-index:1}
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden} #labels svg{position:absolute;inset:0;width:100%;height:100%}
+  #labels span{position:absolute;left:0;top:0;max-width:190px;padding:2px 6px;border-radius:5px;background:rgba(250,247,241,.86);font-size:13px;line-height:1.25;color:var(--ink)} #labels path{fill:none;stroke:#2a2723;stroke-width:1;opacity:.5} #labels circle{stroke:#fff;stroke-width:1.5}
+  #note{position:absolute;left:0;right:0;bottom:18px;text-align:center;pointer-events:none;color:var(--ink);opacity:0;transition:opacity .2s}
+  #note span{background:var(--paper);border-radius:8px;padding:7px 12px;box-shadow:0 1px 6px rgba(0,0,0,.13)} #note.show{opacity:1}
+  .links{margin:auto 8px 0;display:flex;flex-direction:column;gap:6px} #panel a{color:var(--mut)}
+  @media (max-width:760px){
+    body{grid-template-columns:1fr;grid-template-rows:1fr auto}
+    #stage{order:0} #panel{order:1;border:0;border-top:1px solid var(--line);padding:10px 0 max(10px,env(safe-area-inset-bottom));gap:7px} h1,h2,.key{display:none} .links{flex-direction:row;gap:22px;margin:0 18px;order:9} .links a{padding:7px 0} #labels span{max-width:112px;font-size:11px;line-height:1.1;padding:1px 5px}
+    .set{flex-direction:row;overflow-x:auto;gap:4px;padding:0 10px;scrollbar-width:none} .set button{white-space:nowrap;flex:none}
+  }
+  #slow{position:fixed;z-index:9;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:min(430px,calc(100vw - 40px));padding:11px 15px;border-radius:9px;background:#2b2620;color:#fff;font-size:14px;line-height:1.4;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/","three/examples/jsm/":"./node_modules/three/examples/jsm/"}}</script>
+<!-- everything the page needs, fetched at once instead of one file finding out about the next -->
+<link rel="modulepreload" href="./viewer.js">
+<link rel="modulepreload" href="./layouts.js">
+<link rel="modulepreload" href="./scene.js">
+<link rel="modulepreload" href="./textures.js">
+<link rel="modulepreload" href="./geom.js">
+<link rel="modulepreload" href="./bones.js">
+<link rel="modulepreload" href="./seals.js">
+<link rel="modulepreload" href="./node_modules/three/build/three.module.min.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/GTAOPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/ColorCorrectionShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/GTAOShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/PoissonDenoiseShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/shaders/OutputShader.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/math/SimplexNoise.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/objects/Reflector.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/lights/RectAreaLightUniformsLib.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/lights/RectAreaLightTexturesLib.js">
+<link rel="modulepreload" href="./node_modules/three/examples/jsm/utils/BufferGeometryUtils.js">
+</head><body>
+<div id="panel"></div>
+<div id="stage"><div id="labels"></div><div id="note" class="show" role="status"><span></span></div></div>
+<script>
+  document.querySelector('#note span').textContent = tr('Loading');
+  // the picture from the last visit with these settings on this screen, until the real one is ready (viewer.js keeps it)
+  window.pictureKey = (search) => { const s = document.getElementById('stage'); return `${search} ${s.clientWidth}x${s.clientHeight}`; };
+  try {
+    const key = pictureKey(location.search || localStorage.getItem('opening') || ''), hit = JSON.parse(localStorage.getItem('pictures') || '[]').find(([k]) => k === key);
+    if (hit) document.getElementById('stage').append(Object.assign(new Image(), { id: 'last', src: hit[1], alt: '' }));
+  } catch {}
+</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Long shower blueprint</title>
+<style>
+:root{--paper:#173f73;--ink:#eef4fb;--soft:#a9c3e2;--grid:#1f4a81}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DIN Alternate","Bahnschrift","Avenir Next",Helvetica,Arial,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+main{max-width:1380px;margin:0 auto;padding:26px 20px 50px}h1{font-size:30px;line-height:1.2;margin:0 0 2px;font-weight:600}h2{font-size:19px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 14px;max-width:70ch;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}button{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--soft);padding:9px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#about{color:var(--ink);min-height:3.1em;margin:8px 0 14px}
+.sheets{display:grid;grid-template-columns:1.06fr 1fr;gap:26px;align-items:start}@media(max-width:900px){.sheets{grid-template-columns:1fr}}
+.sheet{border:1.5px solid var(--ink);padding:14px 14px 8px;background:var(--paper)}svg{width:100%;height:auto;display:block}
+ol{columns:2;column-gap:40px;padding-left:26px;margin:8px 0 0}@media(max-width:900px){ol{columns:1}}li{margin:0 0 7px;break-inside:avoid}
+@media print{.opts{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+a{color:var(--ink)}
+</style></head><body><main>
+<h1>Long shower</h1><p><span>All sizes in cm. The room is 180 × 200, still an estimate, so measure before ordering.</span> <a data-keep href="./?layout=long">Open the 3D model</a></p>
+<h2>Dividing wall</h2><div class="opts" id="opts"></div><p id="about"></p>
+<div class="sheets"><div class="sheet"><h2>Floor plan</h2><div id="plan"></div></div><div class="sheet"><h2>Dividing wall, seen from the sink and toilet side</h2><div id="wall"></div></div></div>
+<h2 style="margin-top:26px">Key</h2><ol id="key"></ol>
+</main><script src="ro.js"></script><script src="blueprint.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toilet next to the shower, blueprint</title>
+<style>
+:root{--paper:#173f73;--ink:#eef4fb;--soft:#a9c3e2;--grid:#1f4a81}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DIN Alternate","Bahnschrift","Avenir Next",Helvetica,Arial,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+main{max-width:1380px;margin:0 auto;padding:26px 20px 50px}h1{font-size:30px;line-height:1.2;margin:0 0 2px;font-weight:600}h2{font-size:19px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 14px;max-width:70ch;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}button{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--soft);padding:9px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#about{color:var(--ink);min-height:3.1em;margin:8px 0 14px}
+.sheets{display:grid;grid-template-columns:1.06fr 1fr;gap:26px;align-items:start}@media(max-width:900px){.sheets{grid-template-columns:1fr}}
+.sheet{border:1.5px solid var(--ink);padding:14px 14px 8px;background:var(--paper)}svg{width:100%;height:auto;display:block}
+ol{columns:2;column-gap:40px;padding-left:26px;margin:8px 0 0}@media(max-width:900px){ol{columns:1}}li{margin:0 0 7px;break-inside:avoid}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.three p{color:var(--ink);margin:6px 0 8px}@media(max-width:900px){.three{grid-template-columns:1fr}}
+@media print{.opts{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+a{color:var(--ink)}
+</style></head><body><main>
+<h1>Toilet next to the shower</h1><p><span>All sizes in cm. The room is 180 × 200, still an estimate, so measure before ordering.</span> <a data-keep href="./?layout=nook">Open the 3D model</a></p>
+<p id="about">The toilet stands in its own nook in the air vent corner, hidden behind the shower wall. The sink hangs on the wide hallway side, facing the toilet.</p>
+<div class="opts" id="opts"></div><p id="door" style="color:var(--ink)"></p>
+<div class="sheets"><div class="sheet"><h2>Floor plan</h2><div id="plan"></div></div><div class="sheet"><h2>Bedroom wall, seen from the wide hallway</h2><div id="wall"></div></div></div>
+<section id="seals"><h2 style="margin-top:26px">How the shower door seals</h2><p>Cross-sections, sizes in mm, for 10 mm glass. The door opens outwards, away from the magnets and the strip on the floor.</p><div class="three">
+<div class="sheet"><h2>At the wall, from above</h2><div id="seal1"></div><p>Two magnets, one on the glass and one in a metal profile on the tiles, pull the door shut. The profile is also the stop, so the door can only open outwards.</p></div>
+<div class="sheet"><h2>At the hinges, from above</h2><div id="seal2"></div><p>A soft tube on the glass presses against the tiles. It stops at the two hinges, where a small gap stays.</p></div>
+<div class="sheet"><h2>At the floor, from the side</h2><div id="seal3"></div><p>A lip touches the floor and a fin throws the water back. A strip 5 mm high just inside the lip holds back the water on the floor.</p></div></div></section>
+<h2 style="margin-top:26px">Key</h2><ol id="key"></ol>
+<h2 style="margin-top:26px">Check before the work starts</h2><ol><li>Measure the whole room. All sizes here are an estimate, and the pipe positions are read from photos.</li><li>Which large pipe in the shaft is the main drain. The metal one, 20 cm wide, is probably ventilation; the grey one next to it is probably the drain. Do not cut either before this is certain.</li><li>Whether the old sink drain still runs well, where it goes under the floor, and how deep the slot in the brick may be cut.</li><li>How much the shower drain can slope over its 1.2 m to the shaft, and how deep the floor can be opened.</li><li>The hinges of the shower door, in the brick wall next to the bathroom door frame. The door weighs about 35 kg.</li><li>The shower floor falls about 2 cm from the door to the drain, over 90 cm. A flat floor leaks under any door.</li><li>The glass of the shower door stays smooth along its edges, where the seals clip on. The glass maker has to confirm this for ribbed glass.</li><li>In the small toilet room, behind the TOTO toilet: a fixed 230 V cable that sticks out 40 cm (up to 1468 W, on a 30 mA earth leakage switch) and cold water with its own small tap. Both before the wall closes.</li><li>The socket beside the toilet in the bathroom has to stay at least 60 cm from the shower. The electrician has to confirm this.</li><li>Power for the two heated mirrors. The one in the shower needs low voltage, with its transformer outside the shower. The electrician has to confirm this.</li><li>Waterproofing all round in the shelf opening. A ready-made waterproof box is the safest.</li><li>The hose outlet fills a pool on the balcony: it needs protection against water flowing back.</li><li>In the small toilet room, open the wall above the water tank first: the shelves need 13 cm there, and the shaft pipes are behind it.</li></ol>
+</main><script src="ro.js"></script><script src="blueprint-nook.js"></script></body></html>
