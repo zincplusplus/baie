@@ -432,9 +432,9 @@ export const LONG = {
   vanity: { wall: 'left', at: 0.40, w: 0.60, d: 0.40, clear: 0.14, drop: 0.08, basin: 'deck', tap: 'deck', sockets: { wall: 'front', at: 0.18, off: 0.07, offs: [0.07, -0.015], y: 1.00 }, brushes: { wall: 'front', at: 0.18, y: 1.09, w: 0.35, d: 0.10, rows: 2 }, mirror: { edge: 0.01, r: 0.10, w: 0.70, y0: 0.95, y1: 2.35 } },
   sconceAt: 0.33,
   showerMirror: { wall: 'left', at: 1.35, y: 1.65, r: 0.16, like: 'vanity', face: 0, mirror: { bars: 0.010, gap: 0.015, w: 0.40, y0: 1.35, y1: 1.95 } },
-  lightSwitch: { wall: 'front', at: 1.32, y: 1.00, buttons: [['Ceiling and shelves', ['spot0', 'spot1', 'strip', 'shelves']], ['Sink mirror', ['mirror']], ['Shower mirror', ['showerMirror']]] },
+  lightSwitch: { wall: 'front', at: 1.32, y: 1.00 },
   rains: [{ x: 0.50, z: 1.27, s: 0.40 }, { x: 1.30, z: 1.27, s: 0.40 }],
-  controls: [{ wall: 'back', at: 0.90, buttons: 3, hand: true, partition: 1.50, back: { y: 1.26, dock: { dx: 0.16, y: 1.86 } } }],   // `partition`: where on the solid wall by the toilet; `back`: above the ledge, when they are on that wall
+  controls: [{ wall: 'back', at: 0.90, buttons: 3, hand: true, partition: 1.50 }],   // `partition`: where on the solid wall by the toilet, the only place for them (owner, 28 December 2026)
   speaker: { wall: 'right', at: 0.045, y: 1.15, depth: 0.153, back: 0.106, up: 0.055 },
   niches: [
     { wall: 'right', a0: 0, a1: 0.80, y0: 1.15, y1: 2.15, face: 0.20, oak: true, shelves: [1.48, 1.81], items: ['towels', 'plant', 'candles'] },
@@ -483,7 +483,7 @@ export const NOOK = {
   box: { wall: 'right', a0: 1.0, a1: 1.8, d: 0.20, h: 1.20, shelves: [1.52, 1.84] },   // cistern, water, power and drain of the toilet; oak on top and two more shelves with light above it
   toilet: { wall: 'right', at: 1.40, w: 0.36, d: 0.53 },   // a normal wall-hung one
   sockets: [{ wall: 'back', at: 1.56, y: 0.40 }],   // beside the toilet, more than 60 cm from the shower door
-  lightSwitch: { wall: 'right', at: 0.9375, off: 0.951, y: 1.15, label: 'Wireless light buttons', buttons: [['Ceiling and shelves', ['spot0', 'spot1', 'strip', 'shelves']], ['Sink mirror', ['mirror']], ['Shower mirror', ['showerMirror']]] },
+  lightSwitch: { wall: 'right', at: 0.9375, off: 0.951, y: 1.15 },
   speaker: { wall: 'right', at: 1.755, y: 1.20, depth: 0.09, back: 0, up: 0.055 },   // the same speaker as in the long shower, on the oak above the toilet, next to the shaft wall
   paper: { wall: 'back', at: 1.42, y: 0.70 },
   vanity: { wall: 'left', at: 1.39, w: 0.78, d: 0.39, sideTowel: { w: 0.22, bar: 0.27, y: 0.755, out: 0.045 }, clear: 0.14, drop: 0.08, basin: 'deck', tap: 'deck', sockets: { wall: 'back', at: 0.215, off: 0.07, offs: [0.07, -0.015], y: 1.00 }, brushes: { wall: 'back', at: 0.215, y: 1.09, w: 0.35, d: 0.10, rows: 2 }, mirror: LONG.vanity.mirror },

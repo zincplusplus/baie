@@ -1,15 +1,11 @@
 const ROOM = { w: 1.8, d: 2, h: 2.5, t: 0.12 }, LINE = 0.95, END = 1.8;
 const SINK = { x0: 1.10, x1: 1.70, z0: 0, z1: 0.4, top: 0.88 }, WC = { x: 1.4, z: 1.8, w: 0.36, d: 0.553 }, DOOR = [0.42, 1.22], OLD_DOOR = [0.16, 0.96], FRAME = 0.05, BENCH = 0.38, LEDGE = 0.1;
 const OPTIONS = {
-  solid: { name: 'Solid walls, glass door (chosen)', parts: [['solid', 0.45], ['door', 0.8], ['solid', 0.55]], hinge: 'near', out: 'only', control: 'divider',
+  solid: { name: 'Solid walls, glass door (chosen)', parts: [['solid', 0.45], ['door', 0.8], ['solid', 0.55]], hinge: 'near', out: 'only',
     about: 'Solid walls by the sink and by the toilet, up to the ceiling. The door hangs on the wall by the sink and opens outwards, next to the controls, so you can turn the water on without getting wet. It clears the sink and the toilet.' },
-  halfmid: { name: 'Solid wall, middle door', parts: [['solid', 0.1], ['glass', 0.3], ['door', 0.8], ['solid', 0.6]], hinge: 'near', out: true, control: 'divider',
+  halfmid: { name: 'Solid wall, middle door', parts: [['solid', 0.1], ['glass', 0.3], ['door', 0.8], ['solid', 0.6]], hinge: 'near', out: true,
     about: 'Solid wall by the toilet, glass by the sink. The door hangs on the glass and opens next to the solid wall, both ways, so you can reach the controls without getting wet.' },
-  centre: { name: 'Door in the middle', parts: [['solid', 0.1], ['glass', 0.3], ['door', 0.8], ['glass', 0.6]], hinge: 'far', out: true, control: 'left',
-    about: 'All glass, so the room feels widest, but you see the toilet from the shower. The door hangs on glass and opens both ways.' },
-  wall: { name: 'Door on the wall', parts: [['solid', 0.1], ['door', 0.8], ['glass', 0.9]], hinge: 'near', out: false, control: 'left',
-    about: 'The sink stands in front of almost half the door, so only 50 cm is left to walk through. The door can only open inwards.' },
-  half: { name: 'Solid wall, door on the wall', parts: [['solid', 0.1], ['door', 0.8], ['solid', 0.9]], hinge: 'near', out: false, control: 'divider',
+  half: { name: 'Solid wall, door on the wall', parts: [['solid', 0.1], ['door', 0.8], ['solid', 0.9]], hinge: 'near', out: false,
     about: 'The toilet is fully hidden, but the sink leaves only 50 cm to walk through. The door can only open inwards.' },
 };
 const KEY = ['Shaft with the main drain, behind the left wall', 'Toilet drain, 11 cm wide, about 1.4 m long inside the build-out', 'Sink drain, 5 cm wide, about 2.7 m long, hidden in the ledge',
@@ -69,7 +65,7 @@ function plan(o) {
   ln(1.05, 0.02, 1.75, 0.02, GLASS, 5);   // the mirror behind it
   ln(0.25, 0.02, 0.65, 0.02, GLASS, 5);   // the shaving mirror in the shower
   out.push(`<rect x="${f(X(1.15))}" y="${f(Y(0.36))}" width="${f(0.5 * S)}" height="${f(0.24 * S)}" rx="12" fill="none" stroke="${INK}" stroke-width="1.3"/><circle cx="${f(X(1.4))}" cy="${f(Y(0.06))}" r="5" fill="none" stroke="${INK}" stroke-width="1.4"/>`);
-  const solidByToilet = ps[ps.length - 1], ctl = o.control === 'divider' ? [0.9, (solidByToilet.z0 + Math.min(solidByToilet.z1, solidByToilet.z0 + 0.5)) / 2, -1] : [0, 0.9, 1];
+  const solidByToilet = ps[ps.length - 1], ctl = [0.9, (solidByToilet.z0 + Math.min(solidByToilet.z1, solidByToilet.z0 + 0.5)) / 2, -1];
   box(Math.min(ctl[0], ctl[0] + ctl[2] * 0.05), Math.max(ctl[0], ctl[0] + ctl[2] * 0.05), ctl[1] - 0.08, ctl[1] + 0.08, `fill="${INK}"`);
   out.push(label(X(0.53), Y(0.9), 'SHOWER', { size: 21 }), label(X(-t - 0.1), Y(0.62), 'SMALL TOILET ROOM', { rot: -90, fill: SOFT, size: 14 }), label(X(w / 2), Y(d + t / 2) , '', {}));
   const y1 = Y(d + t) - 28, y2 = y1 - 34; out.push(dim(X(0), y1, X(0.9), y1, '90'), dim(X(0.9), y1, X(1), y1, '10'), dim(X(1), y1, X(w), y1, '80'), dim(X(0), y2, X(w), y2, '180'));

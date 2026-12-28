@@ -13,6 +13,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const q = new URLSearchParams(location.search), pick = (k, allowed, or) => (allowed.includes(q.get(k)) ? q.get(k) : or);
 const LA = { A: LAYOUTS.find((l) => l.id === 'A'), long: LONG, nuclear: NUCLEAR }[q.get('layout')] || NOOK, REAL = !LA.screens; // the toilet next to the shower is the chosen layout; ?layout=long and ?layout=A came before it. REAL ones also have bricks and pipes
+const MOVABLE = LA !== NOOK && LA !== LONG && LA !== NUCLEAR; // only the older layouts let you choose the wall for the hand shower and the controls
 const VIEWS = { model: { label: 'Model' }, ...(LA.views || {
   door: { label: 'From the door', pos: [1.05, 1.58, 0.05], at: [0.95, 1.12, 2.0], fov: 78 },
   shower: { label: 'In the shower', pos: [1.60, 1.62, 0.98], at: [0.55, 1.05, 1.85], fov: 80 },
@@ -27,7 +28,7 @@ const S = {
   bench: q.get('bench') === 'up', open: LA === NOOK ? q.get('door') === 'open' : q.get('door') !== 'closed', // the chosen layout opens with the door closed
   tub: LA.tubs ? (LA.tubs[q.get('tub')] ? q.get('tub') : '') : !!LA.tub && q.get('tub') !== 'away', // the name of the chosen tub where there are several, otherwise yes or no
   off: new Set((q.get('off') || '').split(',').filter(Boolean)), // the lights that are switched off
-  controls: pick('controls', ['wall', 'back'], 'wall'), // with a solid wall by the toilet: on that wall, or on the back wall
+  controls: MOVABLE ? pick('controls', ['wall', 'back'], 'wall') : 'wall', // in the older layouts, with a solid wall by the toilet: on that wall, or on the back wall
 };
 const doorway = () => !!LA.tubs?.[S.tub]?.through; // a tub that is longer than the shower keeps its door open
 if (doorway()) S.open = true;
@@ -38,7 +39,7 @@ const saveURL = () => {
   p.set('palette', S.style); p.set('door', S.open ? 'open' : 'closed');
   if (LA.bench) p.set('bench', S.bench ? 'up' : 'down');
   if (LA.tubs) p.set('tub', S.tub || 'none'); else if (LA.tub) p.set('tub', S.tub ? 'in' : 'away');
-  if (LA !== NOOK && LA !== NUCLEAR) p.set('controls', S.controls);
+  if (MOVABLE) p.set('controls', S.controls);
   if (S.off.size) p.set('off', [...S.off].join());
   if (REAL) { p.set('bricks', Math.round(S.mix * 100)); p.set('labels', S.labels ? 'on' : 'off'); }
   p.set('lang', tr.lang);
@@ -272,14 +273,13 @@ function drawPanel() {
   if (LA.tub) toggle('Bathtub', S.tub, () => rebuild(() => { S.tub = !S.tub; saveURL(); }));
   if (LA.bench) toggle('Bench up', S.bench, () => rebuild(() => { S.bench = !S.bench; saveURL(); }));
   if (built) { // one switch per light, in the order of LIGHTS
-    const there = circuits(built.scene), all = Object.keys(LIGHTS).filter((k) => there.has(k)), lamps = all.filter((k) => k !== 'day'), wall = LA.lightSwitch?.buttons;
+    const there = circuits(built.scene), all = Object.keys(LIGHTS).filter((k) => there.has(k)), lamps = all.filter((k) => k !== 'day'), wall = LA.lightSwitch;
     const flip = (keys, on) => { for (const k of keys) on ? S.off.delete(k) : S.off.add(k); saveURL(); relight(); drawPanel(); };
-    if (wall) { const plate = group(LA.lightSwitch.label || 'Light switch by the door', [], null); for (const [label, keys] of wall) { const on = keys.some((k) => !S.off.has(k)); toggle(label, on, () => flip(keys, !on), plate); } } // the buttons on the wall
     const box = group(wall ? null : 'Lights', [], null), lit = lamps.some((k) => !S.off.has(k)); if (!wall) toggle('All lamps', lit, () => flip(lamps, !lit), box);
     const more = make('button', { className: 'more', onclick: () => { S.every = !S.every; drawPanel(); } }, box); more.append(tr('Every light, in the app')); more.setAttribute('aria-expanded', !!S.every);
     if (S.every) { if (wall) toggle('All lamps', lit, () => flip(lamps, !lit), box); for (const k of all) toggle(LIGHTS[k], !S.off.has(k), () => flip([k], S.off.has(k)), box); }
   }
-  if (built?.partition && LA !== NOOK) group('Hand shower and controls', [['wall', 'On the solid wall'], ['back', LA.screens ? 'Middle of the back wall' : 'Middle of the long wall']], S.controls, (k) => rebuild(() => { S.controls = k; saveURL(); }));
+  if (built?.partition && MOVABLE) group('Hand shower and controls', [['wall', 'On the solid wall'], ['back', 'Middle of the back wall']], S.controls, (k) => rebuild(() => { S.controls = k; saveURL(); }));
   if (!q.get('embed')) { const links = make('div', { className: 'links' }); for (const [href, textContent] of [...(LA === NOOK ? [['blueprint-nook.html', 'Blueprint']] : LA === LONG ? [['blueprint.html', 'Blueprint']] : [])]) make('a', { href: `${href}${href.includes('?') ? '&' : '?'}lang=${tr.lang}`, textContent: tr(textContent) }, links); // the older layouts still open at ?layout=A, ?layout=nuclear and layouts.html, without a link: the handyman gets only these two
     make('a', { href: '#', lang: tr.lang === 'en' ? 'ro' : 'en', textContent: tr.lang === 'en' ? 'Română' : 'English', onclick: (e) => { e.preventDefault(); const p = new URLSearchParams(location.search); p.set('lang', tr.lang === 'en' ? 'ro' : 'en'); location.search = p; } }, links); }
   if (rows().length === rolled.length) rows().forEach((e, i) => { [e.scrollTop, e.scrollLeft] = rolled[i]; });

@@ -992,17 +992,6 @@ export function buildScene(L, { cut = false, ceiling = true, style = null } = {}
     pts.push([half, low + half + 0.12, 0.05], [half, y - 0.2, 0.034], [half, y - 0.055, 0.024]);
     g.add(tube(pts, 0.007, M.fit, 160));
   };
-  const drawDock = (g, x, y) => {
-    const e = 0.034, low = y - 0.70; place(rbox(0.126, 0.058, 0.012, 0.005, M.fit), x, y, 0.006, g);
-    const arm = place(cyl(0.011, 0.011, 0.04, M.fit), x - e, y, 0.03, g); arm.rotation.x = Math.PI / 2;
-    place(cyl(0.0185, 0.0165, 0.036, M.fit), x - e, y, 0.058, g);
-    place(lathe([[0, 0], [0.0085, 0], [0.012, 0.03], [0.0125, 0.16], [0.0165, 0.163], [0.017, 0.25], [0.015, 0.255], [0, 0.256]], M.fit, 40), x - e, y - 0.035, 0.058, g);
-    const nut = place(cyl(0.014, 0.014, 0.03, M.fit), x + e, y, 0.026, g); nut.rotation.x = Math.PI / 2; place(cyl(0.0115, 0.0105, 0.035, M.fit), x + e, y - 0.018, 0.034, g);
-    const pts = [[x - e, y - 0.035, 0.058], [x - e, y - 0.25, 0.056], [x - e, low + 0.2, 0.05]];
-    for (let i = 0; i <= 8; i++) { const t = Math.PI * (1 + i / 8); pts.push([x + e * Math.cos(t), low + e * (1 + Math.sin(t)), 0.046]); }
-    pts.push([x + e, low + 0.2, 0.042], [x + e, y - 0.25, 0.036], [x + e, y - 0.034, 0.034]);
-    g.add(tube(pts, 0.007, M.fit, 160));
-  };
   if (L.mixer) { drawControl(wallGroup(L.mixer.wall, L.mixer.at)); drawHand(wallGroup(L.mixer.wall, L.mixer.at)); }
   const partition = K.heads !== 'exposed' && L.glass.find((p) => p.kind === 'wall' && !(p.y0 > 0) && byWC(p) && !(K.screen === 'glassblock' && !p.solid));
   const onPier = (o) => { const p = L.pier, g = new THREE.Group(), end = o.pier === 'end'; g.position.copy(end ? V(o.at, 0, p.z0 - 0.001) : V(p.x1 + 0.001, 0, o.at)); g.rotation.y = end ? 0 : WALLROT.left; return add(g); };
@@ -1011,7 +1000,7 @@ export function buildScene(L, { cut = false, ceiling = true, style = null } = {}
     if (c0.pier) { drawControl(onPier(c0), c0.buttons, c0.hand); continue; }
     const mk = root.children.length, on = c0.partition && partition, c = on ? c0 : { ...c0, ...c0.back }, at = !on ? c.at : c0.partition === true ? (partition.x0 + partition.x1) / 2 : c0.partition; // in the middle of its wall, or where the layout says
     const g = on ? wallGroup('front', at, partition.z0 + partition.t / 2 + 0.001) : wallGroup(c.wall, at, c.off || 0);   // `off`: on a wall inside the room, that far in front of the room's wall
-    drawControl(g, c.buttons, c.hand, (c.y ?? 1.10) - 1.10); if (c.dock) drawDock(g, c.dock.dx, c.dock.y); else if (c.hand) drawHand(g, K.controls === 'cross' ? 0.27 : c.half ?? 0.16, c.hang);
+    drawControl(g, c.buttons, c.hand, (c.y ?? 1.10) - 1.10); if (c.hand) drawHand(g, K.controls === 'cross' ? 0.27 : c.half ?? 0.16, c.hang);
     if (!on && !c.off) claimFor(c.wall, mk); // hides with its wall in the cut view
   }
   if (L.hoseOutlet) { // nozzle with a thread for a hose, a cap on a chain keeps it clean
